@@ -1,10 +1,79 @@
 [gd_scene format=3 uid="uid://dqffvtxsb4703"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4x5r"]
+[ext_resource type="Script" uid="uid://bt3vkclsjy6rr" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://qvrwabasix8e" path="res://assets/mc_spritesheet.png" id="2_g2els"]
 
-[node name="player" type="CharacterBody2D" unique_id=1130294554]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4x5r"]
+size = Vector2(95, 425.125)
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "stand"
+length = 0.8
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 0]
+}
+
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qhqgy"]
+_data = {
+&"RESET": SubResource("Animation_qhqgy"),
+&"stand": SubResource("Animation_dqkch"),
+&"walk": SubResource("Animation_g2els")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1130294554]
+script = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1326441528]
+texture = ExtResource("2_g2els")
+hframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1615265836]
+position = Vector2(2.5, 17.5625)
 shape = SubResource("RectangleShape2D_o4x5r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=572382527]
+libraries/ = SubResource("AnimationLibrary_qhqgy")

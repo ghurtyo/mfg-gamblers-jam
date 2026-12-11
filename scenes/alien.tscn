@@ -2,7 +2,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o4x5r"]
 
-[node name="alien" type="CharacterBody2D" unique_id=1047948369]
+[node name="Alien" type="CharacterBody2D" unique_id=1047948369]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1835803854]
 
