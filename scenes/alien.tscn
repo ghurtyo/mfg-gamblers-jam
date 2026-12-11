@@ -1,10 +1,102 @@
 [gd_scene format=3 uid="uid://co4ycdpu1j4vi"]
 
+[ext_resource type="Texture2D" uid="uid://c8jfww08qke4o" path="res://assets/creature_spritesheet.png" id="1_h100l"]
+[ext_resource type="Script" uid="uid://lhqypjy8pwvj" path="res://scripts/alien.gd" id="1_u8rjw"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o4x5r"]
+size = Vector2(242, 263)
+
+[sub_resource type="Animation" id="Animation_u8rjw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_h100l"]
+resource_name = "rest"
+length = 0.6
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_np108"]
+resource_name = "stand"
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_3vbw7"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u8rjw"]
+_data = {
+&"RESET": SubResource("Animation_u8rjw"),
+&"rest": SubResource("Animation_h100l"),
+&"stand": SubResource("Animation_np108"),
+&"walk": SubResource("Animation_3vbw7")
+}
 
 [node name="Alien" type="CharacterBody2D" unique_id=1047948369]
+script = ExtResource("1_u8rjw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1835803854]
+texture = ExtResource("1_h100l")
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1770471533]
+position = Vector2(23, 43)
 shape = SubResource("RectangleShape2D_o4x5r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1853399220]
+libraries/ = SubResource("AnimationLibrary_u8rjw")
+
+[node name="Timer" type="Timer" parent="." unique_id=437723525]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

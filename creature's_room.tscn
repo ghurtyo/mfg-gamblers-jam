@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://cwnudxgtjiu4f"]
 
+[ext_resource type="PackedScene" uid="uid://co4ycdpu1j4vi" path="res://scenes/alien.tscn" id="1_aa5gt"]
+
 [node name="Creature\'sRoom" type="Node2D" unique_id=951043435]
+
+[node name="Alien" parent="." unique_id=1047948369 instance=ExtResource("1_aa5gt")]
+position = Vector2(920, 648)
