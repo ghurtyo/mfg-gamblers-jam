@@ -95,6 +95,7 @@ position = Vector2(945, 929)
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("11_radsf")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=61298493]
@@ -113,4 +114,5 @@ position = Vector2(584, 1)
 shape = SubResource("SegmentShape2D_o4x5r")
 
 [node name="Player" parent="." unique_id=1130294554 instance=ExtResource("13_bpbs0")]
+visible = false
 position = Vector2(1655, 821)
