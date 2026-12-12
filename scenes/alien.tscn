@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://lhqypjy8pwvj" path="res://scripts/alien.gd" id="1_u8rjw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o4x5r"]
-size = Vector2(242, 263)
+size = Vector2(310.71014, 164.5)
 
 [sub_resource type="Animation" id="Animation_u8rjw"]
 length = 0.001
@@ -86,11 +86,13 @@ _data = {
 script = ExtResource("1_u8rjw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1835803854]
+scale = Vector2(0.67753094, 0.6494007)
 texture = ExtResource("1_h100l")
 hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1770471533]
-position = Vector2(23, 43)
+position = Vector2(-17.5, 43)
+scale = Vector2(0.83357424, 0.89647233)
 shape = SubResource("RectangleShape2D_o4x5r")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1853399220]

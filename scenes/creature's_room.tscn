@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cwnudxgtjiu4f"]
+
+[ext_resource type="PackedScene" uid="uid://co4ycdpu1j4vi" path="res://scenes/alien.tscn" id="1_skjv1"]
+[ext_resource type="Texture2D" uid="uid://bcoopfflamwl7" path="res://assets/Creature's_Room_Assets/creature's_room_background.png" id="2_42lxq"]
+[ext_resource type="Texture2D" uid="uid://dfux7tdcnnle6" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214626.png" id="2_gdmvh"]
+[ext_resource type="Texture2D" uid="uid://bcvh32qrc3bua" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214617.png" id="3_disqb"]
+[ext_resource type="Texture2D" uid="uid://368lnetgagj0" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214619.png" id="4_opyrl"]
+[ext_resource type="Texture2D" uid="uid://dfqi62gj3l5q" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214621.png" id="5_nfxaw"]
+[ext_resource type="Texture2D" uid="uid://b0fpbgqa2diux" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214623.png" id="6_nfxaw"]
+[ext_resource type="Texture2D" uid="uid://b1jlxgqncfp2l" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214630.png" id="7_nx4kk"]
+[ext_resource type="Texture2D" uid="uid://yn0rrqxbouc4" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214632.png" id="8_hdt4u"]
+[ext_resource type="Texture2D" uid="uid://3g25s1800w2" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214634.png" id="9_e80lb"]
+[ext_resource type="Texture2D" uid="uid://bdaohx1clte08" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214636.png" id="10_iw0iy"]
+[ext_resource type="Texture2D" uid="uid://bywjv65xahffj" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214639.png" id="11_radsf"]
+[ext_resource type="PackedScene" uid="uid://dqffvtxsb4703" path="res://scenes/player.tscn" id="13_bpbs0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o4x5r"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_o4x5r"]
+b = Vector2(0, -303)
+
+[node name="Creature\'sRoom" type="Node2D" unique_id=951043435]
+
+[node name="Background" type="Control" parent="." unique_id=2111697679]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Backdrop" type="TextureRect" parent="Background" unique_id=828417881]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_42lxq")
+
+[node name="TreeTall" type="TextureRect" parent="Background" unique_id=12412463]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_gdmvh")
+
+[node name="TreeTexture0Rect6" type="TextureRect" parent="Background" unique_id=1640364466]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("6_nfxaw")
+
+[node name="TreeTexture1Rect5" type="TextureRect" parent="Background" unique_id=891644301]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("5_nfxaw")
+
+[node name="TreeTexture2" type="TextureRect" parent="Background" unique_id=1722185559]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("4_opyrl")
+
+[node name="SafetyBorders" type="TextureRect" parent="Background" unique_id=626711997]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_disqb")
+
+[node name="TextureRect7" type="TextureRect" parent="Background" unique_id=1699077215]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("7_nx4kk")
+
+[node name="WaterFilled" type="TextureRect" parent="Background" unique_id=1005979766]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("8_hdt4u")
+
+[node name="Overflowed1" type="TextureRect" parent="Background" unique_id=1165843248]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("9_e80lb")
+
+[node name="Overflowed2" type="TextureRect" parent="Background" unique_id=1986192714]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("10_iw0iy")
+
+[node name="Alien" parent="Background" unique_id=1047948369 instance=ExtResource("1_skjv1")]
+position = Vector2(945, 929)
+
+[node name="GlassPane" type="TextureRect" parent="Background" unique_id=444376239]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("11_radsf")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=61298493]
+position = Vector2(972, 1050)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=802083070]
+position = Vector2(3, -2)
+shape = SubResource("WorldBoundaryShape2D_o4x5r")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1175965921]
+position = Vector2(-918, 6)
+shape = SubResource("SegmentShape2D_o4x5r")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=97249865]
+position = Vector2(584, 1)
+shape = SubResource("SegmentShape2D_o4x5r")
+
+[node name="Player" parent="." unique_id=1130294554 instance=ExtResource("13_bpbs0")]
+position = Vector2(1655, 821)
