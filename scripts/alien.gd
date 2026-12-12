@@ -8,7 +8,6 @@ var last_direction := 1.0
 var state: int # randomized state number
 var craving: int # randomized craving number
 enum creature_states {MOVERIGHT, MOVELEFT, REST, STAND}
-enum cravings {WATER, FOOD, STAR}
 var is_craving := false
 
 
@@ -59,7 +58,7 @@ func stand() -> void:
 		$Sprite2D.flip_h = false
 	else:
 		$Sprite2D.flip_h = true
-	change_animation("stand")
+	change_animation("STAND")
 
 
 func random_generation() -> void:

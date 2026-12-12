@@ -18,11 +18,13 @@ func _ready() -> void:
 	click_pos = Vector2(global_position.x, global_position.y)
 
 
-func _physics_process(_delta) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_pressed("left_click"):
 		click_pos = Vector2(get_global_mouse_position().x, global_position.y)
 		last_pos = global_position
-	
+
+
+func _physics_process(_delta) -> void:
 	## checks if the distance of the actual player's position and the target position are close
 	## updates animation and velocity based on the player's position
 	# kind of messy but hey, it works! yes, this means the player doesn't go to click_pos precisely

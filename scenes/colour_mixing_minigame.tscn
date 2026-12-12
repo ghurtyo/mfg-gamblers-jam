@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dbj601oismpn7"]
+
+[ext_resource type="Script" uid="uid://686fp82bh0db" path="res://scripts/colour_mixing_minigame.gd" id="1_ubo3f"]
+
+[node name="ColourMixingMinigame" type="Node2D" unique_id=817942587]
+script = ExtResource("1_ubo3f")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=813742183]
+offset_left = 441.0
+offset_top = 218.0
+offset_right = 1505.0
+offset_bottom = 876.0
+color = Color(0.6699991, 0.8042411, 0.6255424, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=312514076]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 225.0
+offset_right = 404.0
+offset_bottom = 496.0
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=414833506]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 22.0
+offset_right = 714.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 50
+text = "Colour Mixing!"
+
+[node name="ColorPicker" type="ColorPicker" parent="ColorRect" unique_id=918735929]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 177.0
+offset_right = 973.0
+offset_bottom = 546.0
+edit_alpha = false
+edit_intensity = false
+picker_shape = 2
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="Button" type="Button" parent="ColorRect" unique_id=762977072]
+layout_mode = 0
+offset_left = 677.0
+offset_top = 564.0
+offset_right = 880.0
+offset_bottom = 624.0
+text = "Confirm"
+
+[connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]

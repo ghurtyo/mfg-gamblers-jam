@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://3g25s1800w2" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214634.png" id="9_e80lb"]
 [ext_resource type="Texture2D" uid="uid://bdaohx1clte08" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214636.png" id="10_iw0iy"]
 [ext_resource type="Texture2D" uid="uid://bywjv65xahffj" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214639.png" id="11_radsf"]
-[ext_resource type="PackedScene" uid="uid://dqffvtxsb4703" path="res://scenes/player.tscn" id="13_bpbs0"]
+[ext_resource type="Texture2D" uid="uid://qvrwabasix8e" path="res://assets/mc_spritesheet.png" id="13_bpbs0"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o4x5r"]
 
@@ -113,6 +113,7 @@ shape = SubResource("SegmentShape2D_o4x5r")
 position = Vector2(584, 1)
 shape = SubResource("SegmentShape2D_o4x5r")
 
-[node name="Player" parent="." unique_id=1130294554 instance=ExtResource("13_bpbs0")]
-visible = false
-position = Vector2(1655, 821)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1466569684]
+position = Vector2(1740, 812)
+texture = ExtResource("13_bpbs0")
+hframes = 12
