@@ -22,12 +22,14 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("1_ktud2")
 
 [node name="DoorToBedroom" type="TextureRect" parent="Background" unique_id=1909259611]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("3_0hw1h")
 
 [node name="ArrowToBedroom" type="TextureButton" parent="Background" unique_id=167032684]
@@ -42,6 +44,7 @@ texture_normal = ExtResource("6_kc6dv")
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("4_p55ws")
 
 [node name="ArrowToSpellMakingRoom" type="TextureButton" parent="Background" unique_id=1420057823]
@@ -56,6 +59,7 @@ texture_normal = ExtResource("6_kc6dv")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("5_shh1r")
 
 [node name="DoorToCreatureRoom2" type="TextureButton" parent="Background" unique_id=501400498]
@@ -70,6 +74,7 @@ texture_normal = ExtResource("6_kc6dv")
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("2_00glc")
 
 [node name="Player" parent="." unique_id=1130294554 instance=ExtResource("1_wunga")]

@@ -7,7 +7,7 @@ var target_pos: int
 var last_direction := 1.0
 var state: int # randomized state number
 var craving: int # randomized craving number
-enum creature_states {MOVERIGHT, MOVELEFT, REST, STAND}
+enum creature_states { MOVERIGHT, MOVELEFT, REST, STAND }
 var is_craving := false
 
 

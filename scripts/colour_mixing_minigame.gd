@@ -7,6 +7,9 @@ var result: int
 var average: int
 var category: int
 var count := 0
+var current_selection := 0
+var allowed := [0]
+var items := ["food", "water", "toys"]
 
 
 func _ready() -> void:
@@ -17,6 +20,7 @@ func _ready() -> void:
 
 func _process(_delta) -> void:
 	selected_colour = $ColorRect/ColorPicker.color
+	selection()
 
 
 func colour_mixing_minigame() -> void:
@@ -39,7 +43,13 @@ func calc_colour_difference() -> float:
 
 
 func _on_button_pressed() -> void:
-	count += 1
+	if count < items.size():
+		count += 1
+		allowed.append(count)
+		if count == 1:
+			$ColorRect/WaterNotAButton.disabled = false
+		if count == 2:
+			$ColorRect/StarNotAButton.disabled = false
 	result = round(calc_colour_difference() * 100000)
 	@warning_ignore("integer_division")
 	average = round(result / count)
@@ -68,3 +78,29 @@ func categorise() -> void:
 # player plays 1 game: food, 2: water, 3: toy
 # emit diff signals for each
 # unhide corresponding assets
+
+
+func _on_right_arrow_pressed() -> void:
+	var to_be_selected := current_selection + 1
+	if to_be_selected >= items.size():
+		to_be_selected = 0
+	if allowed.has(to_be_selected):
+		current_selection = to_be_selected
+
+
+func _on_left_arrow_pressed() -> void:
+	var to_be_selected := current_selection - 1
+	if to_be_selected < 0:
+		to_be_selected = items.size() - 1
+	if allowed.has(to_be_selected):
+		current_selection = to_be_selected
+
+
+func selection() -> void:
+	match current_selection:
+		0:
+			$ColorRect/GetItemLabel.text = "Get " + str(items[0])
+		1:
+			$ColorRect/GetItemLabel.text = "Get " + str(items[1])
+		2:
+			$ColorRect/GetItemLabel.text = "Get " + str(items[2])

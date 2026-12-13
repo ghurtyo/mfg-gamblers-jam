@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bdaohx1clte08" path="res://assets/Creature's_Room/Untitled738_20261211214636.png" id="10_iw0iy"]
 [ext_resource type="Texture2D" uid="uid://bywjv65xahffj" path="res://assets/Creature's_Room/Untitled738_20261211214639.png" id="11_radsf"]
 [ext_resource type="Texture2D" uid="uid://qvrwabasix8e" path="res://assets/Spritesheets/mc_spritesheet.png" id="13_bpbs0"]
-[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/arrow.png" id="14_kvjug"]
+[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/Miscellaneous/arrow.png" id="14_kvjug"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o4x5r"]
 

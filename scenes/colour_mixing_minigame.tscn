@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://xwdsj0uh2yj1" path="res://assets/Colour_Mixing_Minigame/Untitled738_20261212225522.png" id="7_3cn2x"]
 [ext_resource type="Texture2D" uid="uid://bjst51vof36kc" path="res://assets/Colour_Mixing_Minigame/Untitled738_20261212225521.png" id="7_28ec8"]
 [ext_resource type="Texture2D" uid="uid://cthbf30m6q7av" path="res://assets/Colour_Mixing_Minigame/Untitled738_20261212225524.png" id="9_ay7u0"]
+[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/Miscellaneous/arrow.png" id="10_ay7u0"]
 
 [node name="ColourMixingMinigame" type="Node2D" unique_id=817942587]
 script = ExtResource("1_ubo3f")
@@ -37,9 +38,9 @@ offset_bottom = 343.0
 
 [node name="ColorPicker" type="ColorPicker" parent="ColorRect" unique_id=918735929]
 layout_mode = 0
-offset_left = 469.0
+offset_left = 476.0
 offset_top = 40.0
-offset_right = 767.0
+offset_right = 774.0
 offset_bottom = 409.0
 edit_alpha = false
 edit_intensity = false
@@ -52,87 +53,110 @@ presets_visible = false
 
 [node name="FoodNotAButton" type="TextureButton" parent="ColorRect" unique_id=1410708794]
 layout_mode = 0
-offset_left = 83.0
-offset_top = 446.0
-offset_right = 228.0
-offset_bottom = 626.0
+offset_left = 194.0
+offset_top = 447.0
+offset_right = 339.0
+offset_bottom = 627.0
 texture_normal = ExtResource("5_k33gp")
 
 [node name="WaterNotAButton" type="TextureButton" parent="ColorRect" unique_id=713244165]
 layout_mode = 0
-offset_left = 281.0
-offset_top = 444.0
-offset_right = 426.0
-offset_bottom = 624.0
+offset_left = 375.0
+offset_top = 445.0
+offset_right = 520.0
+offset_bottom = 625.0
 texture_normal = ExtResource("6_uyto5")
 texture_disabled = ExtResource("7_28ec8")
 
 [node name="StarNotAButton" type="TextureButton" parent="ColorRect" unique_id=384496605]
 layout_mode = 0
-offset_left = 512.0
-offset_top = 443.0
-offset_right = 657.0
-offset_bottom = 623.0
+offset_left = 547.0
+offset_top = 444.0
+offset_right = 692.0
+offset_bottom = 624.0
 texture_normal = ExtResource("7_3cn2x")
 texture_disabled = ExtResource("9_ay7u0")
 
-[node name="Button" type="TextureButton" parent="ColorRect" unique_id=2001968162]
+[node name="CurrentStatusLabel" type="Label" parent="ColorRect" unique_id=1462263245]
 layout_mode = 0
-offset_left = 802.0
-offset_top = 431.0
-offset_right = 946.0
-offset_bottom = 500.0
+offset_left = 848.0
+offset_top = 355.0
+offset_right = 1018.0
+offset_bottom = 378.0
+text = "Current Status: N/A"
+horizontal_alignment = 2
+
+[node name="ConfirmButton" type="TextureButton" parent="ColorRect" unique_id=2001968162]
+layout_mode = 0
+offset_left = 842.0
+offset_top = 428.0
+offset_right = 986.0
+offset_bottom = 497.0
 scale = Vector2(1.3443235, 1.2809333)
 texture_normal = ExtResource("4_qhma0")
 
-[node name="CurrentStatusLabel" type="Label" parent="ColorRect" unique_id=1462263245]
+[node name="ConfirmLabel" type="Label" parent="ColorRect" unique_id=1288652990]
 layout_mode = 0
-offset_left = 811.0
-offset_top = 401.0
-offset_right = 981.0
-offset_bottom = 424.0
-text = "Current Status: N/A"
-horizontal_alignment = 1
-
-[node name="BottomText" type="Label" parent="ColorRect" unique_id=1288652990]
-layout_mode = 0
-offset_left = 824.0
-offset_top = 456.0
-offset_right = 968.0
-offset_bottom = 479.0
+offset_left = 867.0
+offset_top = 454.0
+offset_right = 1011.0
+offset_bottom = 477.0
 text = "Confirm colour"
 horizontal_alignment = 1
 
-[node name="TextureButton" type="TextureButton" parent="ColorRect" unique_id=341534642]
+[node name="GetItemButtom" type="TextureButton" parent="ColorRect" unique_id=341534642]
 layout_mode = 0
-offset_left = 805.0
-offset_top = 526.0
-offset_right = 949.0
-offset_bottom = 595.0
+offset_left = 843.0
+offset_top = 532.0
+offset_right = 987.0
+offset_bottom = 601.0
 scale = Vector2(1.3290255, 1.2251387)
 texture_normal = ExtResource("4_qhma0")
 
-[node name="Label" type="Label" parent="ColorRect" unique_id=1595542665]
+[node name="GetItemLabel" type="Label" parent="ColorRect" unique_id=1595542665]
 layout_mode = 0
-offset_left = 869.0
-offset_top = 551.0
-offset_right = 939.0
-offset_bottom = 574.0
+offset_left = 907.0
+offset_top = 557.0
+offset_right = 977.0
+offset_bottom = 580.0
 text = "Get Food"
 horizontal_alignment = 1
 
 [node name="Rules" type="Label" parent="ColorRect" unique_id=254528144]
 layout_mode = 0
-offset_left = 801.0
+offset_left = 803.0
 offset_top = 140.0
-offset_right = 1023.0
+offset_right = 1025.0
 offset_bottom = 293.0
 text = "Try to get close to the given colour as possible!
 
 Play once to get food
 Play twice to get water
 Play thrice to get a toy"
+horizontal_alignment = 2
 autowrap_mode = 1
 justification_flags = 171
 
-[connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]
+[node name="RightArrow" type="TextureButton" parent="ColorRect" unique_id=448791550]
+layout_mode = 0
+offset_left = 707.0
+offset_top = 571.00006
+offset_right = 779.0
+offset_bottom = 706.00006
+rotation = -1.5756361
+scale = Vector2(0.99782014, 0.81842405)
+texture_normal = ExtResource("10_ay7u0")
+
+[node name="LeftArrow" type="TextureButton" parent="ColorRect" unique_id=1037252335]
+layout_mode = 0
+offset_left = 175.00018
+offset_top = 498.0
+offset_right = 247.00018
+offset_bottom = 633.0
+rotation = 1.5754818
+scale = Vector2(1.0010176, 0.82829916)
+texture_normal = ExtResource("10_ay7u0")
+
+[connection signal="pressed" from="ColorRect/ConfirmButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ColorRect/RightArrow" to="." method="_on_right_arrow_pressed"]
+[connection signal="pressed" from="ColorRect/LeftArrow" to="." method="_on_left_arrow_pressed"]
