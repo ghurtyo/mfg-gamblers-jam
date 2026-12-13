@@ -35,28 +35,31 @@ offset_bottom = 40.0
 mouse_filter = 2
 texture = ExtResource("2_42lxq")
 
-[node name="TreeTall" type="TextureRect" parent="Background" unique_id=12412463]
+[node name="VegetablesOverflow2" type="TextureRect" parent="Background" unique_id=12412463]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 texture = ExtResource("2_gdmvh")
 
-[node name="TreeTexture0Rect6" type="TextureRect" parent="Background" unique_id=1640364466]
+[node name="VegetablesOverflow1" type="TextureRect" parent="Background" unique_id=1640364466]
+visible = false
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("6_nfxaw")
 
-[node name="TreeTexture1Rect5" type="TextureRect" parent="Background" unique_id=891644301]
+[node name="Vegetables" type="TextureRect" parent="Background" unique_id=891644301]
+visible = false
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("5_nfxaw")
 
-[node name="TreeTexture2" type="TextureRect" parent="Background" unique_id=1722185559]
+[node name="FoodBowl" type="TextureRect" parent="Background" unique_id=1722185559]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -70,28 +73,28 @@ offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("3_disqb")
 
-[node name="TextureRect7" type="TextureRect" parent="Background" unique_id=1699077215]
+[node name="WaterBowl" type="TextureRect" parent="Background" unique_id=1699077215]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("7_nx4kk")
 
-[node name="WaterFilled" type="TextureRect" parent="Background" unique_id=1005979766]
+[node name="Water" type="TextureRect" parent="Background" unique_id=1005979766]
 visible = false
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("8_hdt4u")
 
-[node name="Overflowed1" type="TextureRect" parent="Background" unique_id=1165843248]
+[node name="WaterOverflow1" type="TextureRect" parent="Background" unique_id=1165843248]
 visible = false
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("9_e80lb")
 
-[node name="Overflowed2" type="TextureRect" parent="Background" unique_id=1986192714]
+[node name="WaterOverflow2" type="TextureRect" parent="Background" unique_id=1986192714]
 visible = false
 layout_mode = 0
 offset_right = 1920.0

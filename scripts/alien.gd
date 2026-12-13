@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @export var speed: float = 150
 
+signal update_bowl(type, intensity)
+
 var current_state := creature_states.MOVERIGHT  # self-explanatory
 var target_pos: int
 var last_direction := 1.0
@@ -119,6 +121,7 @@ func bubble() -> void:
 func _on_water_button_pressed() -> void:
 	var has_water = await check_if_have_required(1)
 	if has_water:
+		update_bowl.emit("water", 2)
 		$Control/WaterButton.visible = false
 		is_craving = false
 		timer2()
@@ -127,6 +130,7 @@ func _on_water_button_pressed() -> void:
 func _on_food_button_pressed() -> void:
 	var has_food = await check_if_have_required(0)
 	if has_food:
+		update_bowl.emit("food", 2)
 		$Control/FoodButton.visible = false
 		is_craving = false
 		timer2()
@@ -135,6 +139,7 @@ func _on_food_button_pressed() -> void:
 func _on_star_button_pressed() -> void:
 	var has_star = await check_if_have_required(2)
 	if has_star:
+		update_bowl.emit("star", 2)
 		$Control/StarButton.visible = false
 		is_craving = false
 		timer2()
