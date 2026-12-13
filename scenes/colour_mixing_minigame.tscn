@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/Miscellaneous/arrow.png" id="10_ay7u0"]
 
 [node name="ColourMixingMinigame" type="Node2D" unique_id=817942587]
+position = Vector2(-469, -273)
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_ubo3f")
 
 [node name="ColorRect" type="TextureRect" parent="." unique_id=2046833308]
@@ -104,7 +106,7 @@ offset_bottom = 477.0
 text = "Confirm colour"
 horizontal_alignment = 1
 
-[node name="GetItemButtom" type="TextureButton" parent="ColorRect" unique_id=341534642]
+[node name="GetItemButton" type="TextureButton" parent="ColorRect" unique_id=341534642]
 layout_mode = 0
 offset_left = 843.0
 offset_top = 532.0
@@ -158,5 +160,6 @@ scale = Vector2(1.0010176, 0.82829916)
 texture_normal = ExtResource("10_ay7u0")
 
 [connection signal="pressed" from="ColorRect/ConfirmButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ColorRect/GetItemButton" to="." method="_on_get_item_button_pressed"]
 [connection signal="pressed" from="ColorRect/RightArrow" to="." method="_on_right_arrow_pressed"]
 [connection signal="pressed" from="ColorRect/LeftArrow" to="." method="_on_left_arrow_pressed"]

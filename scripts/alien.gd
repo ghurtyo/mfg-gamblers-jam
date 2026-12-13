@@ -122,7 +122,7 @@ func bubble() -> void:
 
 
 func _on_water_button_pressed() -> void:
-	var has_water = await check_if_have_required("water")
+	var has_water = await check_if_have_required(1)
 	if has_water:
 		$Control/WaterButton.visible = false
 		is_craving = false
@@ -130,7 +130,7 @@ func _on_water_button_pressed() -> void:
 
 
 func _on_food_button_pressed() -> void:
-	var has_food = await check_if_have_required("food")
+	var has_food = await check_if_have_required(0)
 	if has_food:
 		$Control/FoodButton.visible = false
 		is_craving = false
@@ -138,7 +138,7 @@ func _on_food_button_pressed() -> void:
 
 
 func _on_star_button_pressed() -> void:
-	var has_star = await check_if_have_required("star")
+	var has_star = await check_if_have_required(2)
 	if has_star:
 		$Control/StarButton.visible = false
 		is_craving = false

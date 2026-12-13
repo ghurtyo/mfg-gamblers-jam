@@ -1,3 +1,109 @@
 [gd_scene format=3 uid="uid://cbkr0t6rbwums"]
 
+[ext_resource type="Script" uid="uid://c5go2sy3fec80" path="res://scenes/spell_making_room.gd" id="1_12ybm"]
+[ext_resource type="Texture2D" uid="uid://b030af0nt3xg7" path="res://assets/Spell_Making_Room/Untitled738_20261212183654.png" id="1_yswi7"]
+[ext_resource type="Texture2D" uid="uid://bh46uktfaoict" path="res://assets/Spell_Making_Room/Untitled738_20261212183656.png" id="2_l6xqj"]
+[ext_resource type="Texture2D" uid="uid://dkc8wker15b83" path="res://assets/Spell_Making_Room/Untitled738_20261212183702.png" id="3_qq0at"]
+[ext_resource type="Texture2D" uid="uid://duqvuulxfa1n1" path="res://assets/Spell_Making_Room/Untitled738_20261212183704.png" id="4_vxu6k"]
+[ext_resource type="Texture2D" uid="uid://dexbnbm8tgghj" path="res://assets/Spell_Making_Room/Untitled738_20261212183708.png" id="5_qq0at"]
+[ext_resource type="Texture2D" uid="uid://ckq4y20b0dvts" path="res://assets/Spell_Making_Room/Untitled738_20261212183710.png" id="6_vxu6k"]
+[ext_resource type="PackedScene" uid="uid://dqffvtxsb4703" path="res://scenes/player.tscn" id="7_3u552"]
+[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/Miscellaneous/arrow.png" id="7_qfb3f"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7w5kx"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_7w5kx"]
+b = Vector2(-11, -452)
+
 [node name="SpellMakingRoom" type="Node2D" unique_id=1911658535]
+script = ExtResource("1_12ybm")
+
+[node name="Background" type="Control" parent="." unique_id=1202279134]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1353839776]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_yswi7")
+
+[node name="TextureRect2" type="TextureRect" parent="Background" unique_id=1578972146]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("2_l6xqj")
+
+[node name="TextureRect3" type="TextureRect" parent="Background" unique_id=45214659]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("3_qq0at")
+
+[node name="TextureRect4" type="TextureRect" parent="Background" unique_id=1376219804]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("4_vxu6k")
+
+[node name="TextureRect5" type="TextureRect" parent="Background" unique_id=261281493]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("5_qq0at")
+
+[node name="TextureRect6" type="TextureRect" parent="Background" unique_id=555576962]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("6_vxu6k")
+
+[node name="TextureRect7" type="TextureRect" parent="Background" unique_id=1044644413]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="ArrowToMakeSpell" type="TextureButton" parent="Background" unique_id=578614316]
+layout_mode = 0
+offset_left = 1362.0
+offset_top = 590.0
+offset_right = 1434.0
+offset_bottom = 725.0
+texture_normal = ExtResource("7_qfb3f")
+
+[node name="ArrowToHallway" type="TextureButton" parent="Background" unique_id=1282575582]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 72.0
+offset_right = 408.0
+offset_bottom = 207.0
+texture_normal = ExtResource("7_qfb3f")
+
+[node name="Player" parent="." unique_id=1130294554 instance=ExtResource("7_3u552")]
+position = Vector2(376, 811)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=537271437]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=615036479]
+position = Vector2(369, 1044)
+shape = SubResource("WorldBoundaryShape2D_7w5kx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=219325448]
+position = Vector2(1057, 1071)
+shape = SubResource("SegmentShape2D_7w5kx")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1609708515]
+position = Vector2(1675, 1065)
+shape = SubResource("SegmentShape2D_7w5kx")
+
+[connection signal="pressed" from="Background/ArrowToMakeSpell" to="." method="_on_arrow_to_make_spell_pressed"]
+[connection signal="pressed" from="Background/ArrowToHallway" to="." method="_on_arrow_to_hallway_pressed"]

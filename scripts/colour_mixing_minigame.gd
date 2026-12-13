@@ -104,3 +104,7 @@ func selection() -> void:
 			$ColorRect/GetItemLabel.text = "Get " + str(items[1])
 		2:
 			$ColorRect/GetItemLabel.text = "Get " + str(items[2])
+
+
+func _on_get_item_button_pressed() -> void:
+	Global.inventory.append(current_selection)
