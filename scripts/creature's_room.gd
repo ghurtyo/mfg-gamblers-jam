@@ -12,4 +12,4 @@ func _process(_delta: float) -> void:
 
 
 func _on_arrow_to_hallway_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/???_room.tscn")
+	get_tree().change_scene_to_file("res://scenes/hallway.tscn")

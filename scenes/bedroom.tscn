@@ -1,3 +1,86 @@
 [gd_scene format=3 uid="uid://7jhvqfkayvrx"]
 
+[ext_resource type="Texture2D" uid="uid://81osnexfskdk" path="res://assets/Bedroom/Untitled738_20261212210307.png" id="1_0grwd"]
+[ext_resource type="Script" uid="uid://c1cbchnovnjp5" path="res://scenes/bedroom.gd" id="1_xunnl"]
+[ext_resource type="Texture2D" uid="uid://dx3x1m8ml4aih" path="res://assets/Bedroom/Untitled738_20261212183702.png" id="2_mkmp1"]
+[ext_resource type="Texture2D" uid="uid://0kd1vno44k" path="res://assets/Hallway/Untitled738_20261212212017.png" id="3_0grwd"]
+[ext_resource type="Texture2D" uid="uid://c1lxb4d0nfu3p" path="res://assets/Bedroom/Untitled738_20261212210443.png" id="4_mkmp1"]
+[ext_resource type="Texture2D" uid="uid://c3nhnaudg4d80" path="res://assets/Bedroom/Untitled738_20261212210445.png" id="5_7lolw"]
+[ext_resource type="PackedScene" uid="uid://dqffvtxsb4703" path="res://scenes/player.tscn" id="6_pwtdf"]
+[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/Miscellaneous/arrow.png" id="6_tjgix"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o4x5r"]
+
 [node name="Bedroom" type="Node2D" unique_id=434480478]
+script = ExtResource("1_xunnl")
+
+[node name="Background" type="Control" parent="." unique_id=1407567208]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=246347809]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_0grwd")
+
+[node name="TextureRect2" type="TextureRect" parent="Background" unique_id=1714076678]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("2_mkmp1")
+
+[node name="TextureRect4" type="TextureRect" parent="Background" unique_id=522830040]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("3_0grwd")
+
+[node name="TextureRect6" type="TextureRect" parent="Background" unique_id=1448458723]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("5_7lolw")
+
+[node name="TextureButton" type="TextureButton" parent="Background" unique_id=699126622]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 231.0
+offset_right = 294.0
+offset_bottom = 366.0
+texture_normal = ExtResource("6_tjgix")
+
+[node name="Label" type="Label" parent="Background" unique_id=672756196]
+layout_mode = 0
+offset_left = 1271.0
+offset_top = 555.0
+offset_right = 1801.0
+offset_bottom = 600.0
+theme_override_font_sizes/font_size = 32
+text = "Press bed to go to sleep (next day)"
+
+[node name="Bed" type="TextureButton" parent="Background" unique_id=1831041365]
+layout_mode = 0
+offset_left = 1082.0
+offset_top = 591.0
+offset_right = 1862.0
+offset_bottom = 1082.0
+texture_normal = ExtResource("4_mkmp1")
+
+[node name="Player" parent="." unique_id=1130294554 instance=ExtResource("6_pwtdf")]
+position = Vector2(274, 819)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=668132957]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1413695607]
+position = Vector2(815, 1042)
+shape = SubResource("WorldBoundaryShape2D_o4x5r")
+
+[connection signal="pressed" from="Background/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Background/Bed" to="." method="_on_bed_pressed"]

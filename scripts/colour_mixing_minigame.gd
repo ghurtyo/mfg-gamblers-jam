@@ -108,3 +108,4 @@ func selection() -> void:
 
 func _on_get_item_button_pressed() -> void:
 	Global.inventory.append(current_selection)
+	queue_free()

@@ -103,21 +103,16 @@ func cravings_random_generation() -> void:
 	if !is_craving:
 		craving = randi() % 3
 		bubble()
-		print("random gen :p")
 
 
 func bubble() -> void:
 	match craving:
 		0:
 			$Control/WaterButton.visible = true
-			print("0")
 		1:
 			$Control/FoodButton.visible = true
-			
-			print("1")
 		2:
 			$Control/StarButton.visible = true
-			print("2")
 	is_craving = true
 
 

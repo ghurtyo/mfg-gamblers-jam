@@ -1,7 +1,8 @@
 extends Node
 
 var inventory: Array
-
+var cravings: Array
+var day := 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
