@@ -4,11 +4,15 @@ var random_colour: Color
 var selected_colour: Color
 var diff: float
 var result: int
+var average: int
 var category: int
+var count := 0
 
 
 func _ready() -> void:
 	colour_mixing_minigame()
+	$ColorRect/WaterNotAButton.disabled = true
+	$ColorRect/StarNotAButton.disabled = true
 
 
 func _process(_delta) -> void:
@@ -17,7 +21,7 @@ func _process(_delta) -> void:
 
 func colour_mixing_minigame() -> void:
 	random_colour = _generate_random_colour()
-	$ColorRect/ColorRect.modulate = random_colour
+	$ColorRect/RandomColour.modulate = random_colour
 
 
 func _generate_random_colour() -> Color:
@@ -35,23 +39,29 @@ func calc_colour_difference() -> float:
 
 
 func _on_button_pressed() -> void:
+	count += 1
 	result = round(calc_colour_difference() * 100000)
+	average = round(result / count)
 	print(result, "%")
 	categorise()
 
 
 func categorise() -> void:
-	if result <= 10:
+	if average <= 10:
 		category = 0
-	elif result <= 50:
+	elif average <= 50:
 		category = 1
 	else:
 		category = 2
 	match category:
 		0:
-			print("excellent")
+			$ColorRect/CurrentStatusLabel.text = "Current Status: Excellent"
 		1:
-			print("Good")
+			$ColorRect/CurrentStatusLabel.text = "Current Status: Okay"
 		2:
-			print("Terrible")
+			$ColorRect/CurrentStatusLabel.text = "Current Status: Terrible"
+	colour_mixing_minigame()
 # make custom signal to tell script to unhide water/food bowl overflow or wtv
+# player plays 1 game: food, 2: water, 3: toy
+# emit diff signals for each
+# unhide corresponding assets

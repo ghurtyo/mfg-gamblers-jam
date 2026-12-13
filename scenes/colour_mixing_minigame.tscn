@@ -1,39 +1,46 @@
 [gd_scene format=3 uid="uid://dbj601oismpn7"]
 
 [ext_resource type="Script" uid="uid://686fp82bh0db" path="res://scripts/colour_mixing_minigame.gd" id="1_ubo3f"]
+[ext_resource type="Texture2D" uid="uid://dfgmblypfkj7u" path="res://assets/Untitled738_20261212224809.png" id="2_lm6fb"]
+[ext_resource type="Texture2D" uid="uid://bpuu44macgpao" path="res://assets/Untitled738_20261212224356.png" id="3_plkvp"]
+[ext_resource type="Texture2D" uid="uid://14xkpiijjwip" path="res://assets/Untitled738_20261212224742.png" id="4_qhma0"]
+[ext_resource type="Texture2D" uid="uid://cw28fx5eul1dy" path="res://assets/Untitled738_20261212225513.png" id="5_k33gp"]
+[ext_resource type="Texture2D" uid="uid://206q16chrkw7" path="res://assets/Untitled738_20261212225517.png" id="6_uyto5"]
+[ext_resource type="Texture2D" uid="uid://xwdsj0uh2yj1" path="res://assets/Untitled738_20261212225522.png" id="7_3cn2x"]
+[ext_resource type="Texture2D" uid="uid://bjst51vof36kc" path="res://assets/Untitled738_20261212225521.png" id="7_28ec8"]
+[ext_resource type="Texture2D" uid="uid://cthbf30m6q7av" path="res://assets/Untitled738_20261212225524.png" id="9_ay7u0"]
 
 [node name="ColourMixingMinigame" type="Node2D" unique_id=817942587]
 script = ExtResource("1_ubo3f")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=813742183]
-offset_left = 441.0
+[node name="ColorRect" type="TextureRect" parent="." unique_id=2046833308]
+offset_left = 415.0
 offset_top = 218.0
-offset_right = 1505.0
+offset_right = 1479.0
 offset_bottom = 876.0
-color = Color(0.6699991, 0.8042411, 0.6255424, 1)
+texture = ExtResource("3_plkvp")
 
-[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=312514076]
+[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=192112148]
 layout_mode = 0
-offset_left = 136.0
-offset_top = 225.0
-offset_right = 404.0
-offset_bottom = 496.0
+offset_left = 66.0
+offset_top = 37.0
+offset_right = 433.0
+offset_bottom = 412.0
+texture = ExtResource("2_lm6fb")
 
-[node name="Label" type="Label" parent="ColorRect" unique_id=414833506]
+[node name="RandomColour" type="ColorRect" parent="ColorRect" unique_id=312514076]
 layout_mode = 0
-offset_left = 366.0
-offset_top = 22.0
-offset_right = 714.0
-offset_bottom = 91.0
-theme_override_font_sizes/font_size = 50
-text = "Colour Mixing!"
+offset_left = 127.0
+offset_top = 109.0
+offset_right = 355.0
+offset_bottom = 341.0
 
 [node name="ColorPicker" type="ColorPicker" parent="ColorRect" unique_id=918735929]
 layout_mode = 0
-offset_left = 570.0
-offset_top = 177.0
-offset_right = 973.0
-offset_bottom = 546.0
+offset_left = 469.0
+offset_top = 40.0
+offset_right = 767.0
+offset_bottom = 409.0
 edit_alpha = false
 edit_intensity = false
 picker_shape = 2
@@ -43,12 +50,73 @@ color_modes_visible = false
 hex_visible = false
 presets_visible = false
 
-[node name="Button" type="Button" parent="ColorRect" unique_id=762977072]
+[node name="FoodNotAButton" type="TextureButton" parent="ColorRect" unique_id=1410708794]
 layout_mode = 0
-offset_left = 677.0
-offset_top = 564.0
-offset_right = 880.0
+offset_left = 83.0
+offset_top = 446.0
+offset_right = 228.0
+offset_bottom = 626.0
+texture_normal = ExtResource("5_k33gp")
+
+[node name="WaterNotAButton" type="TextureButton" parent="ColorRect" unique_id=713244165]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 444.0
+offset_right = 426.0
 offset_bottom = 624.0
-text = "Confirm"
+texture_normal = ExtResource("6_uyto5")
+texture_disabled = ExtResource("7_28ec8")
+
+[node name="StarNotAButton" type="TextureButton" parent="ColorRect" unique_id=384496605]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 443.0
+offset_right = 657.0
+offset_bottom = 623.0
+texture_normal = ExtResource("7_3cn2x")
+texture_disabled = ExtResource("9_ay7u0")
+
+[node name="Button" type="TextureButton" parent="ColorRect" unique_id=2001968162]
+layout_mode = 0
+offset_left = 780.0
+offset_top = 505.0
+offset_right = 924.0
+offset_bottom = 574.0
+scale = Vector2(1.3443235, 1.2809333)
+texture_normal = ExtResource("4_qhma0")
+
+[node name="CurrentStatusLabel" type="Label" parent="ColorRect" unique_id=1462263245]
+layout_mode = 0
+offset_left = 789.0
+offset_top = 475.0
+offset_right = 959.0
+offset_bottom = 498.0
+text = "Current Status: N/A"
+horizontal_alignment = 1
+
+[node name="BottomText" type="Label" parent="ColorRect" unique_id=1288652990]
+layout_mode = 0
+offset_left = 802.0
+offset_top = 530.0
+offset_right = 946.0
+offset_bottom = 553.0
+text = "CONFIRM"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="ColorRect" unique_id=254528144]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 127.0
+offset_right = 1021.0
+offset_bottom = 332.0
+text = "Colour Mixing Minigame:
+
+Try to get close to the given colour as possible!
+
+Play once to get food
+Play twice to get water
+Play thrice to get a toy"
+autowrap_mode = 1
+justification_flags = 171
 
 [connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]
