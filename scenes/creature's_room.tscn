@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://cwnudxgtjiu4f"]
 
+[ext_resource type="Script" uid="uid://b5vx7tpl385rw" path="res://scripts/creature's_room.gd" id="1_dp7f1"]
 [ext_resource type="PackedScene" uid="uid://co4ycdpu1j4vi" path="res://scenes/alien.tscn" id="1_skjv1"]
-[ext_resource type="Texture2D" uid="uid://bcoopfflamwl7" path="res://assets/Creature's_Room_Assets/creature's_room_background.png" id="2_42lxq"]
-[ext_resource type="Texture2D" uid="uid://dfux7tdcnnle6" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214626.png" id="2_gdmvh"]
-[ext_resource type="Texture2D" uid="uid://bcvh32qrc3bua" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214617.png" id="3_disqb"]
-[ext_resource type="Texture2D" uid="uid://368lnetgagj0" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214619.png" id="4_opyrl"]
-[ext_resource type="Texture2D" uid="uid://dfqi62gj3l5q" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214621.png" id="5_nfxaw"]
-[ext_resource type="Texture2D" uid="uid://b0fpbgqa2diux" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214623.png" id="6_nfxaw"]
-[ext_resource type="Texture2D" uid="uid://b1jlxgqncfp2l" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214630.png" id="7_nx4kk"]
-[ext_resource type="Texture2D" uid="uid://yn0rrqxbouc4" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214632.png" id="8_hdt4u"]
-[ext_resource type="Texture2D" uid="uid://3g25s1800w2" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214634.png" id="9_e80lb"]
-[ext_resource type="Texture2D" uid="uid://bdaohx1clte08" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214636.png" id="10_iw0iy"]
-[ext_resource type="Texture2D" uid="uid://bywjv65xahffj" path="res://assets/Creature's_Room_Assets/Untitled738_20261211214639.png" id="11_radsf"]
-[ext_resource type="Texture2D" uid="uid://qvrwabasix8e" path="res://assets/mc_spritesheet.png" id="13_bpbs0"]
+[ext_resource type="Texture2D" uid="uid://bcoopfflamwl7" path="res://assets/Creature's_Room/creature's_room_background.png" id="2_42lxq"]
+[ext_resource type="Texture2D" uid="uid://dfux7tdcnnle6" path="res://assets/Creature's_Room/Untitled738_20261211214626.png" id="2_gdmvh"]
+[ext_resource type="Texture2D" uid="uid://bcvh32qrc3bua" path="res://assets/Creature's_Room/Untitled738_20261211214617.png" id="3_disqb"]
+[ext_resource type="Texture2D" uid="uid://368lnetgagj0" path="res://assets/Creature's_Room/Untitled738_20261211214619.png" id="4_opyrl"]
+[ext_resource type="Texture2D" uid="uid://dfqi62gj3l5q" path="res://assets/Creature's_Room/Untitled738_20261211214621.png" id="5_nfxaw"]
+[ext_resource type="Texture2D" uid="uid://b0fpbgqa2diux" path="res://assets/Creature's_Room/Untitled738_20261211214623.png" id="6_nfxaw"]
+[ext_resource type="Texture2D" uid="uid://b1jlxgqncfp2l" path="res://assets/Creature's_Room/Untitled738_20261211214630.png" id="7_nx4kk"]
+[ext_resource type="Texture2D" uid="uid://yn0rrqxbouc4" path="res://assets/Creature's_Room/Untitled738_20261211214632.png" id="8_hdt4u"]
+[ext_resource type="Texture2D" uid="uid://3g25s1800w2" path="res://assets/Creature's_Room/Untitled738_20261211214634.png" id="9_e80lb"]
+[ext_resource type="Texture2D" uid="uid://bdaohx1clte08" path="res://assets/Creature's_Room/Untitled738_20261211214636.png" id="10_iw0iy"]
+[ext_resource type="Texture2D" uid="uid://bywjv65xahffj" path="res://assets/Creature's_Room/Untitled738_20261211214639.png" id="11_radsf"]
+[ext_resource type="Texture2D" uid="uid://qvrwabasix8e" path="res://assets/Spritesheets/mc_spritesheet.png" id="13_bpbs0"]
+[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/arrow.png" id="14_kvjug"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o4x5r"]
 
@@ -20,6 +22,7 @@
 b = Vector2(0, -303)
 
 [node name="Creature\'sRoom" type="Node2D" unique_id=951043435]
+script = ExtResource("1_dp7f1")
 
 [node name="Background" type="Control" parent="." unique_id=2111697679]
 layout_mode = 3
@@ -29,42 +32,49 @@ anchors_preset = 0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("2_42lxq")
 
 [node name="TreeTall" type="TextureRect" parent="Background" unique_id=12412463]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("2_gdmvh")
 
 [node name="TreeTexture0Rect6" type="TextureRect" parent="Background" unique_id=1640364466]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("6_nfxaw")
 
 [node name="TreeTexture1Rect5" type="TextureRect" parent="Background" unique_id=891644301]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("5_nfxaw")
 
 [node name="TreeTexture2" type="TextureRect" parent="Background" unique_id=1722185559]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("4_opyrl")
 
 [node name="SafetyBorders" type="TextureRect" parent="Background" unique_id=626711997]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("3_disqb")
 
 [node name="TextureRect7" type="TextureRect" parent="Background" unique_id=1699077215]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("7_nx4kk")
 
 [node name="WaterFilled" type="TextureRect" parent="Background" unique_id=1005979766]
@@ -113,7 +123,17 @@ shape = SubResource("SegmentShape2D_o4x5r")
 position = Vector2(584, 1)
 shape = SubResource("SegmentShape2D_o4x5r")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1466569684]
-position = Vector2(1740, 812)
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1466569684]
+position = Vector2(1665, 810)
 texture = ExtResource("13_bpbs0")
 hframes = 12
+
+[node name="ArrowToHallway" type="TextureButton" parent="." unique_id=1904985590]
+offset_left = 1749.0
+offset_top = 617.99994
+offset_right = 1821.0
+offset_bottom = 752.99994
+rotation = -1.5711588
+texture_normal = ExtResource("14_kvjug")
+
+[connection signal="pressed" from="ArrowToHallway" to="." method="_on_arrow_to_hallway_pressed"]

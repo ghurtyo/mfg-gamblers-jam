@@ -122,21 +122,37 @@ func bubble() -> void:
 
 
 func _on_water_button_pressed() -> void:
-	$Control/WaterButton.visible = false
-	is_craving = false
-	timer2()
+	var has_water = await check_if_have_required("water")
+	if has_water:
+		$Control/WaterButton.visible = false
+		is_craving = false
+		timer2()
 
 
 func _on_food_button_pressed() -> void:
-	$Control/FoodButton.visible = false
-	is_craving = false
-	timer2()
+	var has_food = await check_if_have_required("food")
+	if has_food:
+		$Control/FoodButton.visible = false
+		is_craving = false
+		timer2()
 
 
 func _on_star_button_pressed() -> void:
-	$Control/StarButton.visible = false
-	is_craving = false
-	timer2()
+	var has_star = await check_if_have_required("star")
+	if has_star:
+		$Control/StarButton.visible = false
+		is_craving = false
+		timer2()
+
+
+func check_if_have_required(item) -> bool:
+	if Global.inventory.has(item):
+		return true
+	else:
+		HudOverlay.get_node("./Warning").visible = true
+		await get_tree().create_timer(2.0).timeout
+		HudOverlay.get_node("./Warning").visible = false
+		return false
 
 
 func timer2() -> void:

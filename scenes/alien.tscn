@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://co4ycdpu1j4vi"]
 
-[ext_resource type="Texture2D" uid="uid://c8jfww08qke4o" path="res://assets/creature_spritesheet.png" id="1_h100l"]
+[ext_resource type="Texture2D" uid="uid://c8jfww08qke4o" path="res://assets/Spritesheets/creature_spritesheet.png" id="1_h100l"]
 [ext_resource type="Script" uid="uid://lhqypjy8pwvj" path="res://scripts/alien.gd" id="1_u8rjw"]
 [ext_resource type="Texture2D" uid="uid://lb56onj2esy4" path="res://assets/Bubbles/Untitled738_20261211220505.png" id="3_np108"]
 [ext_resource type="Texture2D" uid="uid://2nrwrxp4l7ra" path="res://assets/Bubbles/Untitled738_20261211220507.png" id="4_vxp04"]
@@ -113,30 +113,30 @@ offset_bottom = 40.0
 [node name="WaterButton" type="TextureButton" parent="Control" unique_id=1931694801]
 visible = false
 layout_mode = 0
-offset_left = -416.0
-offset_top = -969.0
-offset_right = 1504.0
-offset_bottom = 111.0
+offset_left = 65.0
+offset_top = -266.0
+offset_right = 256.0
+offset_bottom = -47.0
 texture_normal = ExtResource("4_vxp04")
 flip_h = true
 
 [node name="FoodButton" type="TextureButton" parent="Control" unique_id=914426606]
 visible = false
 layout_mode = 0
-offset_left = -1449.0001
-offset_top = -895.0
-offset_right = 470.99988
-offset_bottom = 185.0
+offset_left = -119.00012
+offset_top = -266.00006
+offset_right = 80.99988
+offset_bottom = -47.00006
 rotation = -0.018353188
 texture_normal = ExtResource("5_vxp04")
 
 [node name="StarButton" type="TextureButton" parent="Control" unique_id=1475041096]
 visible = false
 layout_mode = 0
-offset_left = -1453.0
-offset_top = -880.0
-offset_right = 467.0
-offset_bottom = 200.0
+offset_left = -239.0
+offset_top = -266.0
+offset_right = -45.0
+offset_bottom = -51.0
 texture_normal = ExtResource("3_np108")
 
 [node name="Timer2" type="Timer" parent="." unique_id=1327115867]

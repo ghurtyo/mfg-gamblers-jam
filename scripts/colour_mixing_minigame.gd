@@ -41,6 +41,7 @@ func calc_colour_difference() -> float:
 func _on_button_pressed() -> void:
 	count += 1
 	result = round(calc_colour_difference() * 100000)
+	@warning_ignore("integer_division")
 	average = round(result / count)
 	print(result, "%")
 	categorise()
@@ -61,6 +62,8 @@ func categorise() -> void:
 		2:
 			$ColorRect/CurrentStatusLabel.text = "Current Status: Terrible"
 	colour_mixing_minigame()
+# click on bubble (cannot if dont have the required thing first)
+# tell to go to spell making room
 # make custom signal to tell script to unhide water/food bowl overflow or wtv
 # player plays 1 game: food, 2: water, 3: toy
 # emit diff signals for each

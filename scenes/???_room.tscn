@@ -1,10 +1,76 @@
 [gd_scene format=3 uid="uid://cy182uk5iyd6q"]
 
+[ext_resource type="Texture2D" uid="uid://km5hli2nysbs" path="res://assets/Hallway/Untitled738_20261212212015.png" id="1_ktud2"]
 [ext_resource type="PackedScene" uid="uid://dqffvtxsb4703" path="res://scenes/player.tscn" id="1_wunga"]
+[ext_resource type="Texture2D" uid="uid://bnj72fjdarvu3" path="res://assets/Hallway/Untitled738_20261212183702.png" id="2_00glc"]
+[ext_resource type="Texture2D" uid="uid://0kd1vno44k" path="res://assets/Hallway/Untitled738_20261212212017.png" id="3_0hw1h"]
+[ext_resource type="Texture2D" uid="uid://bodyon1tmu2cb" path="res://assets/Hallway/Untitled738_20261212212019.png" id="4_p55ws"]
+[ext_resource type="Texture2D" uid="uid://bhgjvb2e71jn2" path="res://assets/Hallway/Untitled738_20261212212021.png" id="5_shh1r"]
+[ext_resource type="Texture2D" uid="uid://dvhsweadj7853" path="res://assets/Miscellaneous/arrow.png" id="6_kc6dv"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o4x5r"]
 
 [node name="???Room" type="Node2D" unique_id=284877947]
+
+[node name="Background" type="Control" parent="." unique_id=1065846785]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Wall" type="TextureRect" parent="Background" unique_id=1259244203]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_ktud2")
+
+[node name="DoorToBedroom" type="TextureRect" parent="Background" unique_id=1909259611]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_0hw1h")
+
+[node name="ArrowToBedroom" type="TextureButton" parent="Background" unique_id=167032684]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 222.0
+offset_right = 295.0
+offset_bottom = 357.0
+texture_normal = ExtResource("6_kc6dv")
+
+[node name="DoorToSpellMakingRoom" type="TextureRect" parent="Background" unique_id=154064954]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("4_p55ws")
+
+[node name="ArrowToSpellMakingRoom" type="TextureButton" parent="Background" unique_id=1420057823]
+layout_mode = 0
+offset_left = 780.0
+offset_top = 68.0
+offset_right = 852.0
+offset_bottom = 203.0
+texture_normal = ExtResource("6_kc6dv")
+
+[node name="DoorToCreatureRoom" type="TextureRect" parent="Background" unique_id=1886862221]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_shh1r")
+
+[node name="DoorToCreatureRoom2" type="TextureButton" parent="Background" unique_id=501400498]
+layout_mode = 0
+offset_left = 1321.0
+offset_top = 235.0
+offset_right = 1393.0
+offset_bottom = 370.0
+texture_normal = ExtResource("6_kc6dv")
+
+[node name="Floor" type="TextureRect" parent="Background" unique_id=1316028848]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_00glc")
 
 [node name="Player" parent="." unique_id=1130294554 instance=ExtResource("1_wunga")]
 position = Vector2(1018, 813)

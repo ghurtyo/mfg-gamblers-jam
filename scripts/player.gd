@@ -18,7 +18,7 @@ func _ready() -> void:
 	click_pos = Vector2(global_position.x, global_position.y)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_pressed("left_click"):
 		click_pos = Vector2(get_global_mouse_position().x, global_position.y)
 		last_pos = global_position
